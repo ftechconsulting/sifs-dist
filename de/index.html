@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sifs planner · preview</title>
+  <!-- Dev preview only: the Fresh look's typefaces from Google Fonts. A live site should self-host them (GDPR). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Albert+Sans:wght@600&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Host page in the Fresh look, so the preview shows the widget in a matching site. */
+    body { margin: 0; background: #f3f3f3; color: #111; font: 16px/1.6 "Open Sans", system-ui, sans-serif; }
+    header { background: #fff; color: #111; padding: 14px 32px; border-bottom: 1px solid #e8e8e8; font: 600 20px "Albert Sans", system-ui, sans-serif; letter-spacing: -0.02em; }
+    main { max-width: 1200px; margin: 0 auto; padding: 48px 24px 80px; }
+    h1 { font: 600 48px/1.1 "Albert Sans", system-ui, sans-serif; letter-spacing: -0.96px; margin: 0 0 12px; text-align: center; }
+    .lead { text-align: center; color: #6d6d6d; margin: 0 0 36px; }
+  </style>
+</head>
+<body>
+  <header>Host site header</header>
+  <main>
+    <!-- Sifs planner: paste from here -->
+    <!-- Look: Stone (the default), adjusted by the inline theme below. Add theme-picker to try the other looks in Settings. -->
+    <sifs-planner height="2400" manifest="../example.manifest.json">
+      <!-- Inline theme: edit the values below; see README, "Themes". -->
+      <script type="application/json" data-theme>
+      {
+        "extends": "stone",
+        "$comment": "Stone look, written out in full so it can be edited here. Remove a line to fall back to the built-in value. element.themeJson prints the current look in this form.",
+        "colors": {
+          "ink": "#222222",
+          "muted": "#686868",
+          "paper": "#e2e3de",
+          "surface": "#ffffff",
+          "field": "#ffffff",
+          "line": "#d9dad5",
+          "pale": "#ecede9",
+          "toolGroup": "#efefeb",
+          "card": "#f6f6f3",
+          "accent": "#222222",
+          "accentText": "#ffffff",
+          "secondary": "#ffffff",
+          "secondaryText": "#222222",
+          "hoverBorder": "#222222",
+          "warning": "#6e5a2e",
+          "warningBackground": "#f3eee2",
+          "danger": "#a8402b",
+          "highlight": "#c9b48a",
+          "selection": "#222222",
+          "seam": "#ffffff",
+          "foundation": "#cfcfc8",
+          "window": "#7d8c8a",
+          "glass": "#d7e0df",
+          "panelLarge": "#e6dccb",
+          "panelSmall": "#d2c6b0"
+        },
+        "fonts": {
+          "text": "Inter, ui-sans-serif, system-ui, sans-serif",
+          "heading": "Inter, ui-sans-serif, system-ui, sans-serif",
+          "headingWeight": 500,
+          "headingTracking": "-0.035em"
+        },
+        "shape": {
+          "radius": "30px",
+          "card": "0px",
+          "panel": "0px"
+        },
+        "buttons": {
+          "case": "none",
+          "weight": 400
+        }
+      }
+      </script>
+    </sifs-planner>
+    <script>
+(() => {
+  const LANGS = ["en","sv","de"];
+  const el = document.querySelector('sifs-planner');
+  if (!el) return;
+  const params = new URLSearchParams(location.search);
+  const q = (params.get('lang') || '').toLowerCase().replace(/^se$/, 'sv');
+  const lang = LANGS.includes(q) ? q : "de";
+  if (lang) {
+    el.setAttribute('lang', lang);
+    document.documentElement.lang = lang;
+    try { localStorage.removeItem('sifs-planner:' + (el.getAttribute('storage-key') || 'default') + ':lang'); } catch {}
+  }
+  el.addEventListener('sifs-planner-language', (e) => {
+    const next = e.detail.language;
+    const url = new URL(location.href);
+    if (url.searchParams.has('lang')) url.searchParams.set('lang', next);
+    else if (true) url.pathname = url.pathname.replace(/\/(en|sv|de)\/(index\.html)?$/, '/' + next + '/');
+    else return;
+    history.replaceState(null, '', url);
+    document.documentElement.lang = next;
+  });
+})();
+</script>
+    <script src="../sifs-planner.js" defer></script>
+  </main>
+</body>
+</html>

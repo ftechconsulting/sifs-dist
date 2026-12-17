@@ -73,6 +73,30 @@
       }
       </script>
     </sifs-planner>
+    <script>
+(() => {
+  const LANGS = ["en","sv","de"];
+  const el = document.querySelector('sifs-planner');
+  if (!el) return;
+  const params = new URLSearchParams(location.search);
+  const q = (params.get('lang') || '').toLowerCase().replace(/^se$/, 'sv');
+  const lang = LANGS.includes(q) ? q : null;
+  if (lang) {
+    el.setAttribute('lang', lang);
+    document.documentElement.lang = lang;
+    try { localStorage.removeItem('sifs-planner:' + (el.getAttribute('storage-key') || 'default') + ':lang'); } catch {}
+  }
+  el.addEventListener('sifs-planner-language', (e) => {
+    const next = e.detail.language;
+    const url = new URL(location.href);
+    if (url.searchParams.has('lang')) url.searchParams.set('lang', next);
+    else if (false) url.pathname = url.pathname.replace(/\/(en|sv|de)\/(index\.html)?$/, '/' + next + '/');
+    else return;
+    history.replaceState(null, '', url);
+    document.documentElement.lang = next;
+  });
+})();
+</script>
     <script src="sifs-planner.js" defer></script>
   </main>
 </body>
