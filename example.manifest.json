@@ -5,7 +5,7 @@
   "name": "Sifs Solo",
   "revision": "2026-12-17",
   "currency": "EUR",
-  "thickness": 150,
+  "thickness": 60,
   "logo": "sifs-solo-logo.svg",
   "foundation": { "width": 7200, "depth": 4800, "thickness": 200 },
   "footer": {
