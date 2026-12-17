@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="168" height="40" viewBox="0 0 168 40" role="img" aria-label="Sifs Solo (placeholder logo)">
+  <!-- Placeholder wordmark: replace with Sifs Solo's real logo file. -->
+  <rect x="2" y="4" width="14" height="32" rx="2" fill="#143a2f"/>
+  <rect x="19" y="4" width="14" height="14" rx="2" fill="#00d75f"/>
+  <rect x="19" y="22" width="14" height="14" rx="2" fill="#143a2f"/>
+  <text x="42" y="28" font-family="Georgia, 'Times New Roman', serif" font-size="22" fill="#143a2f" letter-spacing="-0.3">Sifs Solo</text>
+</svg>

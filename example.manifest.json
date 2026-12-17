@@ -1,0 +1,54 @@
+{
+  "format": "sifs.manifest",
+  "version": 1,
+  "id": "example-system",
+  "name": "Sifs Solo",
+  "revision": "2026-12-17",
+  "currency": "EUR",
+  "thickness": 150,
+  "logo": "sifs-solo-logo.svg",
+  "foundation": { "width": 7200, "depth": 4800, "thickness": 200 },
+  "footer": {
+    "sv": "Sifs Solo · Exempeltext: företagsnamn och adress här.",
+    "en": "Sifs Solo · Example text: company name and address here.",
+    "de": "Sifs Solo · Beispieltext: Firmenname und Adresse hier."
+  },
+  "links": [
+    {
+      "label": {
+        "sv": "Webbplats",
+        "en": "Website",
+        "de": "Website"
+      },
+      "url": "https://example.com/"
+    },
+    {
+      "label": {
+        "sv": "Kontakt",
+        "en": "Contact",
+        "de": "Kontakt"
+      },
+      "url": "https://example.com/contact"
+    },
+    {
+      "label": {
+        "sv": "Integritet",
+        "en": "Privacy",
+        "de": "Datenschutz"
+      },
+      "url": "https://example.com/privacy"
+    }
+  ],
+  "language": "sv",
+  "languages": ["sv", "en", "de"],
+  "prices": {
+    "panel_x": 45,
+    "panel_2x": 80,
+    "jointL": 12,
+    "jointT": 15,
+    "jointX": 18,
+    "doorFrame": 150,
+    "windowFrame": 120,
+    "windowFrame:1200x1200": 130
+  }
+}
