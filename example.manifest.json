@@ -5,7 +5,8 @@
   "name": "Sifs Solo",
   "revision": "2026-12-17",
   "currency": "EUR",
-  "thickness": 60,
+  "thickness": 160,
+  "innerThickness": 100,
   "logo": "sifs-solo-logo.svg",
   "foundation": { "width": 7200, "depth": 4800, "thickness": 200 },
   "footer": {
@@ -44,9 +45,18 @@
   "prices": {
     "panel_x": 45,
     "panel_2x": 80,
+    "panel_h": 28,
+    "panel_m2x": 44,
+    "panel_mx": 26,
+    "panel_l12": 32,
+    "panel_l9": 26,
+    "panelCustom": 50,
+    "bridge": 40,
+    "spacer": 8,
     "jointL": 12,
     "jointT": 15,
     "jointX": 18,
+    "jointFloor": 15,
     "doorFrame": 150,
     "windowFrame": 120,
     "windowFrame:1200x1200": 130
